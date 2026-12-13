@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zap-lang"
+version = "0.1.0"
+description = "Zap programming language transpiled to Python"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+web = ["beautifulsoup4>=4.12"]
+keys = ["keyboard>=0.13.5"]
+build = ["pyinstaller>=6.0"]
+all = ["beautifulsoup4>=4.12", "keyboard>=0.13.5", "pyinstaller>=6.0"]
+
+[project.scripts]
+zap = "zap.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["zap*"]
